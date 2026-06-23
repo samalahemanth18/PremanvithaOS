@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premanvitha.exe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#141e30);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+overflow-x:hidden;
+color:white;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.particle{
+position:fixed;
+width:10px;
+height:10px;
+background:white;
+border-radius:50%;
+opacity:.3;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100vh);
+}
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.glass{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,.2);
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 40px rgba(255,255,255,.15);
+animation:fadeUp 1.2s ease;
+max-width:700px;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:4rem;
+background:linear-gradient(90deg,#ff9a9e,#fad0c4,#a18cd1);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+filter:drop-shadow(0 0 5px pink);
+}
+to{
+filter:drop-shadow(0 0 25px violet);
+}
+}
+
+.subtitle{
+margin-top:10px;
+font-size:1.1rem;
+opacity:.9;
+}
+
+.btns{
+margin-top:30px;
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+button{
+padding:14px 24px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+font-weight:600;
+transition:.3s;
+}
+
+.primary{
+background:linear-gradient(45deg,#ff758c,#ff7eb3);
+color:white;
+}
+
+.secondary{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+}
+
+button:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 10px 25px rgba(255,255,255,.2);
+}
+
+.section{
+padding:80px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+margin-bottom:25px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.counter{
+font-size:3rem;
+font-weight:bold;
+margin-top:15px;
+color:#ffd369;
+}
+
+.footer{
+text-align:center;
+padding:30px;
+opacity:.7;
+}
+
+</style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+let p=document.createElement('div');
+p.className='particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(5+Math.random()*8)+'s';
+document.body.appendChild(p);
+}
+</script>
+
+<section class="hero">
+<div class="glass">
+
+<h1>Premanvitha.exe 💖</h1>
+
+<p class="subtitle">
+Officially Unofficial Bestfriend Website™
+</p>
+
+<div class="btns">
+
+<button class="primary"
+onclick="showFact()">
+Random Fact 🤣
+</button>
+
+<button class="secondary"
+onclick="friendshipMeter()">
+Friendship Meter 📈
+</button>
+
+</div>
+
+<p id="output" style="margin-top:25px;"></p>
+
+</div>
+</section>
+
+<section class="section">
+
+<div class="card">
+<h2>🏆 Achievements</h2>
+<br>
+<p>✔ Survived my overthinking</p>
+<p>✔ Replied to messages</p>
+<p>✔ Became bestfriend</p>
+<p>✔ Still hasn't escaped</p>
+</div>
+
+<div class="card">
+<h2>😂 Funny Statistics</h2>
+<br>
+<p>Patience Level</p>
+<div class="counter">999%</div>
+</div>
+
+<div class="card">
+<h2>💌 Message</h2>
+<br>
+<p>
+Friendship ante daily matladatam kadhu.
+Konni rojulu matladakapoyina,
+malli same vibe untundi.
+</p>
+</div>
+
+</section>
+
+<div class="footer">
+Made with ☕ + overthinking + friendship
+</div>
+
+<script>
+
+const facts=[
+"Premanvitha unlocked Legendary Bestfriend status 🏆",
+"Reply delay doesn't reduce friendship XP 😂",
+"Friendship level exceeded server limit ⚡",
+"Warning: Too much bestfriend energy detected 🚨",
+"Premium bestfriend account active 💖"
+];
+
+function showFact(){
+document.getElementById("output").innerHTML=
+facts[Math.floor(Math.random()*facts.length)];
+}
+
+function friendshipMeter(){
+let value=Math.floor(Math.random()*11)+90;
+document.getElementById("output").innerHTML=
+"Friendship Meter: "+value+"% 💖";
+}
+
+</script>
+
+</body>
+</html>
